@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10272d">
+  <meta name="description" content="An open research project on bone age prediction intervals, calibration sample size, and reliability across recorded sex groups. Explore a transparent synthetic conformal prediction demo.">
+  <meta property="og:title" content="Bone Age Reliability — A study of prediction uncertainty">
+  <meta property="og:description" content="Explore how calibration data changes prediction intervals. Research protocol, reproducible Python code, and a transparent synthetic demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jack118672.github.io/bone-age-reliability/">
+  <title>Bone Age Reliability · Research by Jack Niedzialek</title>
+  <link rel="canonical" href="https://jack118672.github.io/bone-age-reliability/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="header-shell">
+    <header class="site-header wrap">
+      <a class="brand" href="./" aria-label="Bone Age Reliability home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Bone Age<span class="brand-second">Reliability</span></span></a>
+      <nav aria-label="Main navigation"><a href="#research">The research</a><a href="#lab">Interactive lab</a><a href="#methods">Methods</a><a class="nav-github" href="https://github.com/Jack118672/bone-age-reliability">GitHub</a></nav>
+    </header>
+  </div>
+  <main id="main">
+  <div class="hero-shell">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow light">Open research in medical imaging</p>
+          <h1 id="hero-title">Bone age predictions.<br><span>Room for uncertainty.</span></h1>
+          <p class="hero-lead">How reliable is a prediction interval when calibration data is limited? A study of skeletal age, group coverage, and the information an accuracy score can miss.</p>
+          <div class="hero-actions"><a class="button button-mint" href="#lab">Explore the interactive lab</a><a class="text-link light-link" href="https://github.com/Jack118672/bone-age-reliability/blob/main/RESEARCH_PROTOCOL.md">Read the full protocol</a></div>
+          <div class="hero-meta"><span>Hand radiographs</span><span>Split conformal prediction</span><span>Reproducible Python</span></div>
+        </div>
+        <div class="hero-figure">
+          <div class="figure-topline"><span>Prediction + uncertainty</span><span class="mono">ILLUSTRATION</span></div>
+          <svg viewBox="0 0 480 390" role="img" aria-labelledby="hero-plot-title hero-plot-desc">
+            <title id="hero-plot-title">Prediction intervals reveal more than a point estimate</title>
+            <desc id="hero-plot-desc">An abstract scientific illustration showing estimates with intervals of different widths. It depicts no patient data or measured model results.</desc>
+            <defs><linearGradient id="interval-fade"><stop stop-color="#98e6cd" stop-opacity=".05"/><stop offset=".5" stop-color="#98e6cd" stop-opacity=".55"/><stop offset="1" stop-color="#98e6cd" stop-opacity=".05"/></linearGradient></defs>
+            <g stroke="#b2d3ce" stroke-opacity=".12"><path d="M60 45V315M150 45V315M240 45V315M330 45V315M420 45V315"/><path d="M40 85H440M40 150H440M40 215H440M40 280H440"/></g>
+            <path d="M240 42V325" stroke="#a3e7d3" stroke-opacity=".65" stroke-dasharray="4 7"/>
+            <g fill="url(#interval-fade)"><rect x="113" y="67" width="192" height="36" rx="18"/><rect x="169" y="132" width="142" height="36" rx="18"/><rect x="191" y="197" width="217" height="36" rx="18"/><rect x="62" y="262" width="228" height="36" rx="18"/></g>
+            <g stroke="#a4ecd5" stroke-width="2"><path d="M113 85H305M113 77V93M305 77V93"/><path d="M169 150H311M169 142V158M311 142V158"/><path d="M191 215H408M191 207V223M408 207V223"/><path d="M62 280H290M62 272V288M290 272V288"/></g>
+            <g fill="#d5fff0" stroke="#10272d" stroke-width="4"><circle cx="209" cy="85" r="8"/><circle cx="240" cy="150" r="8"/><circle cx="299" cy="215" r="8"/><circle cx="176" cy="280" r="8"/></g>
+            <g fill="#f5aa91"><path d="M252 75l7 10-7 10-7-10z"/><path d="M215 140l7 10-7 10-7-10z"/><path d="M350 205l7 10-7 10-7-10z"/><path d="M310 270l7 10-7 10-7-10z"/></g>
+            <text x="240" y="355" fill="#d5e5e1" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15">An estimate. A range. A question of coverage.</text>
+          </svg>
+          <div class="figure-legend"><span><i class="legend-circle"></i>Point prediction</span><span><i class="legend-diamond"></i>Reference value</span></div>
+        </div>
+      </section>
+      <div class="status-strip wrap"><span class="status-label">Current stage</span><p>Research code and synthetic checks are ready. <strong>Real model results are pending.</strong></p><a href="https://github.com/Jack118672/bone-age-reliability/blob/main/VALIDATION.md">View verification record</a></div>
+  </div>
+
+  <section class="research-section section wrap" id="research" aria-labelledby="research-title">
+    <div class="section-intro"><p class="eyebrow">The research question</p><h2 id="research-title">Does the interval work<br>for each group?</h2></div>
+    <div class="research-body"><p class="large-copy">A bone-age model estimates skeletal maturity from a hand X-ray. This project asks how often the reference bone age falls inside its prediction interval—and whether that coverage holds across recorded sex groups.</p>
+      <p>The comparison keeps the model fixed. One method calibrates on all available examples; another calibrates within each recorded sex category. A planned sample-size sweep tests what happens with 100, 300, or 1,000 calibration examples.</p>
+      <p class="source-line">Dataset: <a href="https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017">RSNA Pediatric Bone Age Challenge</a>. The standard labels describe reference bone age and a binary recorded sex field, not chronological age or a diagnosis.</p>
+    </div>
+    <div class="endpoint-statement"><div class="endpoint-symbol" aria-hidden="true">90<span>%</span></div><div><h3>A target, not a guarantee for every child.</h3><p>At a 90% nominal level, assess how far each group’s observed coverage sits from 90%. The primary endpoint is the <strong>largest absolute group deviation from the target</strong>. Two groups can both cover only 50% and still have a between-group gap of zero.</p></div></div>
+  </section>
+
+  <section class="lab-section section" id="lab" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="lab-heading"><div><p class="eyebrow">An interactive explanation</p><h2 id="lab-title">Put calibration<br>to the test.</h2></div><p>Move the controls to see how the calibration set changes an interval. Both methods always use the same synthetic examples.</p></div>
+      <div class="lab-notice"><span class="synthetic-label">Synthetic learning lab</span><p>Illustrative data only. No patient images, trained model, or clinical predictions.</p></div>
+      <noscript><p class="noscript">Enable JavaScript to run the interactive simulation. The research methods and repository links remain available below.</p></noscript>
+      <div class="lab-app">
+        <aside class="lab-controls" aria-label="Simulation settings">
+          <div class="control-block"><div class="control-heading"><label for="target">Nominal coverage</label><output for="target" id="target-value">90%</output></div><input type="range" id="target" min="0" max="2" value="1" step="1" aria-valuetext="90 percent"><div class="range-ends"><span>80%</span><span>95%</span></div><p>How often the interval aims to contain the reference value.</p></div>
+          <div class="control-block"><div class="control-heading"><label for="sample-size">Calibration examples</label><output for="sample-size" id="sample-value">300</output></div><input type="range" id="sample-size" min="0" max="5" value="3" step="1" aria-valuetext="300 examples"><div class="range-ends"><span>12</span><span>1,000</span></div><p id="calibration-counts">Group counts are computed from the seeded sample.</p></div>
+          <fieldset class="method-choice"><legend>Calibration method</legend><label><input type="radio" name="method" value="pooled" checked><span><strong>Pooled</strong><small>One radius from all examples</small></span></label><label><input type="radio" name="method" value="groupwise"><span><strong>Within each group</strong><small>A separate radius for A and B</small></span></label></fieldset>
+          <div class="fixed-data"><span class="mono">FIXED DEMO SEED 29</span><p>Group A has lower simulated prediction noise than group B. These settings are invented for teaching, with no claim about real sex differences.</p></div>
+          <div class="control-actions"><button class="button button-outline" id="reset-demo" type="button">Reset example</button><button class="text-button" id="download-demo" type="button">Download demo summary</button></div>
+        </aside>
+        <div class="lab-results" aria-busy="true" id="lab-results">
+          <div class="results-header"><div><span class="eyebrow">The same 2,000 synthetic test examples</span><h3 id="method-title">Pooled calibration</h3></div><span class="result-chip" id="radius-status">Calculating</span></div>
+          <dl class="metric-row"><div><dt>Worst group deviation</dt><dd id="metric-deviation">—</dd><span>from the nominal target</span></div><div><dt>Overall coverage</dt><dd id="metric-coverage">—</dd><span>reference inside interval</span></div><div><dt>Mean interval width</dt><dd id="metric-width">—</dd><span>synthetic months</span></div></dl>
+          <div class="plot-title"><h4>A closer look at ten examples</h4><div class="plot-key"><span><i class="key-a"></i>A</span><span><i class="key-b"></i>B</span><span><i class="key-ref"></i>Reference</span></div></div>
+          <div class="interval-chart"><svg id="interval-plot" role="img" aria-label="Ten synthetic examples with predicted bone ages, reference values, and prediction intervals"></svg></div>
+          <p class="chart-caption">Circles mark predictions. Diamonds mark reference values. Intervals extend from the prediction; dotted lines indicate an unbounded interval. The horizontal scale is synthetic bone age in months.</p>
+          <p class="finite-note" id="finite-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="comparison-head"><h3>The paired comparison</h3><p>Both methods, with exactly the same data and nominal target.</p></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic calibration method comparison"><table class="comparison-table"><caption class="visually-hidden">Synthetic performance, recalculated when controls change. Worst group deviation is the primary endpoint.</caption><thead><tr><th scope="col">Calibration</th><th scope="col">Group A coverage</th><th scope="col">Group B coverage</th><th scope="col">Worst deviation</th><th scope="col">Mean width</th></tr></thead><tbody id="comparison-body"><tr><td colspan="5">The simulation is loading.</td></tr></tbody></table></div>
+      <div class="comparison-footer"><p id="paired-interpretation"></p><p class="secondary-note" id="gap-note"></p></div>
+      <details class="math-details"><summary>What is happening under the controls?</summary><div><p>For each calibration example, calculate the absolute error. With <var>n</var> errors and nominal coverage <var>c</var>, choose the <strong><code>ceil((n + 1) × c)</code>th smallest error</strong> as the interval radius. If that rank is greater than <var>n</var>, the radius is infinite. A group with no calibration examples also receives an infinite interval.</p><p>The simulated model and test set never change. The sample-size control selects the first <var>n</var> examples of a fixed seeded calibration pool. Groupwise calibration applies the same calculation separately within A and B. Increasing <var>n</var> can change a quantile in either direction in one sample; it does not promise a monotonic improvement.</p><p>The Python study uses the same finite-sample formula. The demo’s groups, noise levels, and example counts are invented. <a href="./demo-math.mjs">Read the demo mathematics</a>.</p></div></details>
+    </div>
+  </section>
+
+  <section class="methods-section section wrap" id="methods" aria-labelledby="methods-title">
+    <div class="methods-header"><p class="eyebrow">Designed to be checked</p><h2 id="methods-title">A frozen model.<br>A fair comparison.</h2><p>Each data partition has one job. The held-out test set stays out of training, model selection, and calibration.</p></div>
+    <div class="split-figure" role="img" aria-label="Approximately 65 percent training, 15 percent validation, 10 percent calibration, and 10 percent held-out test"><div class="split-bar"><div class="split-train" style="--size:65"><span>65%</span></div><div class="split-val" style="--size:15"><span>15%</span></div><div class="split-cal" style="--size:10"><span>10%</span></div><div class="split-test" style="--size:10"><span>10%</span></div></div><div class="split-descriptions"><div><h3>Training</h3><p>Fit the regression model and calculate normalization statistics.</p></div><div><h3>Validation</h3><p>Select the checkpoint using error in months.</p></div><div><h3>Calibration</h3><p>Estimate interval radii after the model is frozen.</p></div><div><h3>Test</h3><p>Evaluate the prespecified methods once.</p></div></div><p class="source-line">Target proportions are approximate because group assignment and rounding can change the counts.</p></div>
+    <div class="method-rows"><article><span class="method-label">Data integrity</span><div><h3>Account for repeated images and subjects.</h3><p>Decoded-pixel hashes identify exact image copies. When verified patient IDs exist, they connect images from the same patient. One deterministic representative is kept per connected group, with exclusions recorded.</p><p class="method-caveat">The standard RSNA CSV has no patient mapping. Without one, the result is a deduplicated image split; different images of the same patient may remain unidentified.</p></div></article><article><span class="method-label">Point prediction</span><div><h3>Start with a clear, testable baseline.</h3><p>A ResNet18 predicts reference bone age in months, with an optional recorded-sex input. Compare it with training-set median baselines. Report all three prespecified training seeds: 17, 29, and 43.</p></div></article><article><span class="method-label">Uncertainty</span><div><h3>Measure target coverage and useful width.</h3><p>Report worst group deviation from nominal coverage, overall and group coverage, and interval width. Report signed error and MAE by reference bone-age band. Small subgroups retain counts; groups below 30 have their numerical subgroup metrics suppressed.</p><p class="method-caveat">Under exchangeability, pooled conformal intervals support marginal coverage. Group-conditioned intervals support coverage within their calibration groups. Neither statement guarantees individual, age-band, or shifted-population coverage.</p></div></article></div>
+  </section>
+
+  <section class="code-section section" id="reproduce" aria-labelledby="code-title"><div class="wrap code-layout"><div class="code-intro"><p class="eyebrow light">Reproduce the study</p><h2 id="code-title">Open the code.<br>Follow the evidence.</h2><p>The repository includes data checks, model training, interval calibration, evaluation, and a calibration-size sweep. Real images and model weights are not bundled.</p><a class="button button-mint" href="https://github.com/Jack118672/bone-age-reliability">Explore the repository</a><p class="code-small">Python 3.11+ · PyTorch · Official RSNA data access</p><p class="code-small"><a href="https://github.com/Jack118672/bone-age-reliability/blob/main/Run_Bone_Age.ipynb">Open the guided notebook</a></p></div><div class="terminal"><div class="terminal-header"><span>Start locally</span><button type="button" class="copy-button" data-copy="setup-code" aria-label="Copy setup commands">Copy commands</button></div><pre><code id="setup-code">git clone https://github.com/Jack118672/bone-age-reliability.git
+cd bone-age-reliability
+python -m pip install -r requirements.txt
+python test_project.py
+python research.py --help</code></pre><div class="terminal-note"><p>Install the appropriate <a href="https://pytorch.org/get-started/locally/">PyTorch build</a> for your hardware. Start with the README before downloading the research data.</p></div></div></div></section>
+
+  <section class="status-section section wrap" aria-labelledby="status-title"><div><p class="eyebrow">An honest research record</p><h2 id="status-title">What is ready.<br>What comes next.</h2></div><div class="status-content"><div class="status-row"><span class="status-tag ready">Implemented</span><p>Research pipeline, documented protocol, synthetic correctness checks, and this reproducible educational demo.</p></div><div class="status-row"><span class="status-tag next">Next stage</span><p>Obtain permitted data, review cohort assumptions, run the model, freeze the analysis, and report actual held-out results.</p></div><div class="status-row"><span class="status-tag pending">Not measured</span><p>Real patient-data accuracy, subgroup coverage, external-hospital performance, and clinical usefulness.</p></div><p class="status-detail">The original verification record reports seven Python tests passed and one neural execution test skipped because PyTorch and torchvision were unavailable. The repository records this limitation. The website’s synthetic simulation does not validate the medical model.</p></div></section>
+
+  <section class="faq-section section wrap" aria-labelledby="faq-title"><div class="section-intro"><p class="eyebrow">A few useful distinctions</p><h2 id="faq-title">Questions behind<br>the numbers.</h2></div><div class="faq-list"><details><summary>What does bone age mean?</summary><div><p>Bone age describes skeletal maturity estimated from an image. It is different from chronological age. This project evaluates agreement with a dataset’s reference bone-age labels; it does not diagnose a growth disorder.</p></div></details><details><summary>Does 90% coverage mean a 90% chance for this particular child?</summary><div><p>No individual guarantee follows from ordinary split conformal prediction. The coverage statement concerns future examples drawn under the relevant exchangeability assumptions. Observed test coverage can differ from the nominal target, and coverage within narrower subgroups can differ too.</p></div></details><details><summary>Why does the demo sometimes show an infinite interval?</summary><div><p>The finite-sample quantile asks for a rank beyond the number of available errors when there are too few calibration examples for the requested level. Returning an unbounded interval preserves the method’s definition. Replacing it with a convenient finite value would overstate what that small sample supports.</p></div></details><details><summary>Is the smaller between-group gap always better?</summary><div><p>Two groups at 50% coverage have a gap of zero, but both miss a 90% target by 40 percentage points. That is why the primary endpoint uses the worst absolute deviation from the target. Interval width and absolute coverage still need to be examined together.</p></div></details><details><summary>Is this a new prediction method?</summary><div><p>Conformal prediction and neural bone-age estimation are established methods. The contribution being tested is a reproducible comparison of calibration reliability and calibration-set size, with explicit subgroup and data-integrity limitations. Results and novelty claims require a completed study and a broader literature review.</p></div></details><details><summary>Can I upload an X-ray or use this for care?</summary><div><p>This site has no patient-image upload or diagnostic service. Its interactive example runs entirely in your browser on invented data. The research code is intended for permitted retrospective research, not clinical decisions.</p></div></details></div></section>
+
+  <section class="references-section section wrap" aria-labelledby="references-title"><p class="eyebrow">Primary sources</p><h2 id="references-title">Read the foundations.</h2><div class="reference-list"><a href="https://www.rsna.org/artificial-intelligence/ai-image-challenge/rsna-pediatric-bone-age-challenge-2017"><span>Data and access</span><strong>RSNA Pediatric Bone Age Challenge</strong><p>Official dataset information, downloads, and attribution requirements.</p></a><a href="https://arxiv.org/abs/2107.07511"><span>Uncertainty methods</span><strong>A Gentle Introduction to Conformal Prediction</strong><p>Angelopoulos and Bates. Finite-sample calibration and its assumptions.</p></a><a href="https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html"><span>Model implementation</span><strong>ResNet18 documentation</strong><p>Official architecture, pretrained weights, and input normalization.</p></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><a class="footer-brand" href="./">Bone Age Reliability</a><p>A research project by Jack Niedzialek.<br>Transparent methods. Measured claims.</p><div><a href="https://github.com/Jack118672/bone-age-reliability">GitHub repository</a><a href="https://jack118672.github.io/ct-context-lab/">Companion CT project</a><a href="#main">Back to top</a></div></div></footer>
+  <div class="visually-hidden" role="status" aria-live="polite" id="copy-status"></div>
+</body>
+</html>
