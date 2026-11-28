@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-28",
+  "data": "Synthetic only; no patient images or performance evaluated",
+  "unit_tests": {
+    "passed": 7,
+    "skipped": 1,
+    "skipped_reason": "PyTorch and torchvision absent"
+  },
+  "compile_check": "passed for all four Python files",
+  "command_smoke_checks": [
+    {
+      "command": [
+        "research.py",
+        "--help"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "research.py",
+        "calibrate"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "research.py",
+        "evaluate"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "research.py",
+        "calibration-sweep"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "plot_results.py",
+        "--results"
+      ],
+      "status": "passed"
+    }
+  ],
+  "neural_training": "Not executed; requires PyTorch/torchvision and licensed dataset",
+  "dependency_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "Pillow": "13.0.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "calibration_sweep_smoke": "Tested sizes 100 and 300 with 3 repeats; unavailable 1000 skipped explicitly",
+  "outputs": "Temporary synthetic outputs removed after checks",
+  "primary_endpoint": "Maximum over recorded-sex categories of absolute deviation of empirical coverage from 1-alpha; paired sex-conditioned minus global difference",
+  "primary_endpoint_regression_test": "Both categories at 50% coverage yield between-sex gap 0 but worst deviation 0.4 at target 0.9; target 0.8 yields deviation 0.3",
+  "post_correction_command_smoke": "Calibration, evaluation, sweep, and plotting passed at alpha=0.2; target=0.8 verified in metrics and primary bootstrap/sweep outputs verified"
+}
