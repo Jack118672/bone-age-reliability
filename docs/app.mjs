@@ -87,8 +87,18 @@ function update() {
   const signed = (delta < 0 ? '−' : delta > 0 ? '+' : '') + Math.abs(delta).toFixed(1);
   $('#paired-interpretation').textContent = 'Paired difference in worst group deviation: ' + signed + ' percentage points (within-group minus pooled). A negative value means closer agreement with the nominal target in the worst group. These are synthetic results.';
   $('#gap-note').textContent = 'Secondary between-group coverage gaps: pooled ' + points(result.methods.pooled.summary.betweenGroupGap) + '; within-group ' + points(result.methods.groupwise.summary.betweenGroupGap) + '. Check interval width alongside coverage.';
+  if (!$('#json-fallback').hidden) {
+    $('#summary-json').value = exportSummary(result);
+    setExportStatus('The displayed synthetic JSON now matches the current settings. Select the text to copy it.');
+  }
   $('#lab-results').setAttribute('aria-busy', 'false');
   drawPlot();
+}
+
+function setExportStatus(message) {
+  const status = $('#export-status');
+  status.hidden = false;
+  status.textContent = message;
 }
 
 $('#target').addEventListener('input', update);
@@ -109,7 +119,30 @@ $('#download-demo').addEventListener('click', () => {
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
+  setExportStatus('Synthetic JSON download prepared. If your browser does not save it, choose Copy summary JSON.');
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('#copy-summary').addEventListener('click', async () => {
+  const value = exportSummary(result);
+  const button = $('#copy-summary');
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(value);
+    $('#json-fallback').hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.textContent = 'Copied JSON';
+    setExportStatus('Synthetic summary JSON copied to clipboard.');
+  } catch {
+    const field = $('#summary-json');
+    $('#json-fallback').hidden = false;
+    field.value = value;
+    button.setAttribute('aria-expanded', 'true');
+    field.focus();
+    field.select();
+    button.textContent = 'JSON shown below';
+    setExportStatus('Clipboard access is unavailable. The exact synthetic summary is displayed and selected below for manual copying.');
+  }
+  setTimeout(() => { button.textContent = 'Copy summary JSON'; }, 2400);
 });
 document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
   const value = document.getElementById(button.dataset.copy).textContent.trim();
