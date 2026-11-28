@@ -6,7 +6,7 @@ For a frozen hand X-ray regression model, do separate calibration sets for the d
 
 The main comparison uses the **same point predictions** with global versus recorded-sex-specific split conformal intervals. Its primary endpoint considers the distance from the nominal coverage target, because equally poor coverage in both categories can produce a misleadingly small between-category gap. A prespecified calibration-size sweep tests a practical limitation: small calibration groups can produce unstable or very wide intervals. Conformal prediction and bone-age AI already exist; this project is a controlled reproducible evaluation, and makes no claim to invent either technique.
 
-This repository contains implementation and synthetic correctness checks. See VALIDATION.md and the GitHub Actions history for current execution checks. **No medical dataset was supplied, no neural model was trained here, and no patient-data performance is reported.** The neural path still needs an execution check after installing PyTorch and obtaining the data.
+This repository contains implementation and synthetic correctness checks. **No model has been trained or evaluated on real medical data, and no patient-data performance is reported.** A separate GitHub Actions CPU smoke test has executed forward/backward computation, an optimizer update, and checkpoint restoration for both model variants using synthetic tensors and random initialization. See [VALIDATION.md](VALIDATION.md) for the verified run, exact scope and remaining checks; a real-data pilot is still required.
 
 ## Dataset and access
 
@@ -35,7 +35,7 @@ python test_project.py
 python research.py --help
 ```
 
-The development environment used for this package did not contain PyTorch or torchvision. Data preparation, conformal statistics, and command-line evaluation were tested using the available scientific Python libraries. A skipped neural test is not a successful neural execution test.
+The initial authoring environment lacked PyTorch and torchvision: seven tests passed and one optional neural test was skipped, as preserved in [validation_report.json](validation_report.json). Subsequent [GitHub Actions run 46186984060](https://github.com/Jack118672/bone-age-reliability/actions/runs/46186984060), on 28 November 2026 at commit `9bd379918e625b6825ba31d94e9e2c2178bd2aad`, reproduced the seven-pass/one-skip numerical result and passed all five JavaScript tests. Its separate CPU job passed the one neural smoke test, including both image-only and image-plus-sex subcases, with no skips and `REQUIRE_NEURAL_TESTS=1`. That job used Python 3.11.18, PyTorch 2.15.0+cpu and torchvision 0.29.2+cpu. This verifies limited synthetic CPU execution; pretrained initialization, GPU execution, real-data training/evaluation and the complete notebook workflow remain unverified.
 
 ## Run the main experiment
 
