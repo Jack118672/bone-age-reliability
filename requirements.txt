@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+pandas>=2.1,<4
+Pillow>=10,<13
+scikit-learn>=1.4,<2
+matplotlib>=3.7,<4
+# Install a matching CPU/CUDA pair using the official PyTorch installer.
+torch>=2.3,<3
+torchvision>=0.18,<1
