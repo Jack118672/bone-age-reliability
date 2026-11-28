@@ -125,17 +125,24 @@ $('#download-demo').addEventListener('click', () => {
 $('#copy-summary').addEventListener('click', async () => {
   const value = exportSummary(result);
   const button = $('#copy-summary');
+  const field = $('#summary-json');
+  $('#json-fallback').hidden = false;
+  field.value = value;
+  button.setAttribute('aria-expanded', 'true');
+  field.focus();
+  field.select();
+  button.textContent = 'Preparing copy…';
+  setExportStatus('Preparing clipboard copy. The exact synthetic JSON is selected below and can also be copied manually.');
   try {
     if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(value);
     $('#json-fallback').hidden = true;
     button.setAttribute('aria-expanded', 'false');
+    button.focus({ preventScroll: true });
     button.textContent = 'Copied JSON';
     setExportStatus('Synthetic summary JSON copied to clipboard.');
   } catch {
-    const field = $('#summary-json');
     $('#json-fallback').hidden = false;
-    field.value = value;
     button.setAttribute('aria-expanded', 'true');
     field.focus();
     field.select();
